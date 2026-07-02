@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  
+  <title>Node</title>
+</head>
+
+<body>
+  <div class="wrapper">
+    <aside class="sidebar">
+      <nav>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Article</a></li>
+          <li><a href="#">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebarContent">
+        <h1 class ="brand">Himalaya<br>Trail</h1>
+        <img src="image/HimalayaTrailFinal.png" alt="logo" class="logo">
+        <!-- <p class="tagline">...to the Himalayas</p> -->
+      </div>
+
+      <div class="locationBadge">
+        <span class="label">Currently in</span>
+        <span class="place">Kathmandu, Nepal</span>
+        <span class="coords">12.4387657°N, 85.3043357°E</span>
+        <span class="timeBadge">Loading time...</span>
+      </div>
+    </aside>
+
+    <main class="mainContent">
+
+      <section class="heroSection">
+        <div class="featuredArticle">
+          <div class="imageWrap">
+            <img src="image/KyanjinRi.jpg" width="100%" alt="KyanjinRi">
+          </div>
+          <div class="cardBody">
+            <span class="category">Featured article</span>
+            <h2>Wild Camping Along Chisapani</h2>
+          </div>
+        </div>
+      </section>
+
+      <section class="travelStories">
+        <h2 class="storyTitle">Latest Travel Stories</h2>
+
+        <div class="storyGrid">
+          <article class="storyCard">
+            <div class="wrapperImg">
+              <img src="image/Langtang.jpg" width="100%" alt="Langtang">
+            </div>
+            <div class="cardContent">
+              <span class="category">Langtang Trek</span>
+              <h2>Finding Peace in the Mountains of Langtang Valley</h2>
+            </div>
+          </article>
+          <article class="storyCard">
+            <div class="wrapperImg">
+              <img src="image/Langtang.jpg" width="100%" alt="Langtang">
+            </div>
+            <div class="cardContent">
+              <span class="category">Langtang Trek</span>
+              <h2>Finding Peace in the Mountains of Langtang Valley</h2>
+            </div>
+          </article>
+        </div>
+
+        <div class="viewAll">
+          <a href="#" class="viewAllBtn">View All Stories</a>
+        </div>
+      </section>
+
+      <section class="itinerary">
+        <h2 class="itineraryTitle">Upcoming itinerary</h2>
+
+        <div class="itineraryList">
+          <div class="itineraryItem">
+            <div class="itineraryNum">01</div>
+            <div class="itineraryDetails">
+              <h3>Langtang Trek</h3>
+              <span class="date">June 06 - June 12</span>
+              <p class="description">Mountain view & cultural immersion</p>
+            </div>
+            <div class="itineraryImg">
+              <img src="image/LangtangTrek.jpg" alt="Langtang">
+            </div>
+          </div>
+          <div class="itineraryItem">
+            <div class="itineraryNum">02</div>
+            <div class="itineraryDetails">
+              <h3>Annapurna Trek</h3>
+              <span class="date">June 06 - June 12</span>
+              <p class="description">Mountain view & cultural immersion</p>
+            </div>
+            <div class="itineraryImg">
+              <img src="image/LangtangTrek.jpg" alt="Langtang">
+            </div>
+          </div>
+          <div class="itineraryItem">
+            <div class="itineraryNum">03</div>
+            <div class="itineraryDetails">
+              <h3>Gosaikunda Trek</h3>
+              <span class="date">June 06 - June 12</span>
+              <p class="description">Mountain view & cultural immersion</p>
+            </div>
+            <div class="itineraryImg">
+              <img src="image/LangtangTrek.jpg" alt="Langtang">
+            </div>
+          </div>
+          <div class="itineraryItem">
+            <div class="itineraryNum">04</div>
+            <div class="itineraryDetails">
+              <h3>Mardi Trek</h3>
+              <span class="date">June 06 - June 12</span>
+              <p class="description">Mountain view & cultural immersion</p>
+            </div>
+            <div class="itineraryImg">
+              <img src="image/LangtangTrek.jpg" alt="Langtang">
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <footer class="footerSection">
+        <span class="footerBadge">End of the trail</span>
+        <h2 class="footerHeading">...into the himalaya</h2>
+
+        <div class="footerNav">
+          <a href="#">Home</a>
+          <a href="#">Article</a>
+          <a href="#">About</a>
+          <a href="#">Contact</a>
+        </div>
+
+        <div class="socialLinks">
+          <a href="#" aria-label="Instagram">
+            <i class="fa-brands fa-square-instagram"></i>
+          </a>
+          <a href="#" aria-label="Youtube">
+            <i class="fa-brands fa-youtube"></i>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <i class="fa-brands fa-facebook"></i>
+          </a>
+        </div>
+        <header>
+          <button class="addDestination" id="button">+ Plan a Trip</button>
+          <button class="toggle-theme" id="toggleTheme">🌟</button>
+        </header>
+      </footer>
+      
+      
+      
+    </main>
+
+    
+    <!-- Backend -->
+
+    
+    <dialog id="newDestination">
+      
+      <div class="addedDestination-content">
+        <div class="addedDestination-header">
+          <h1 class="titleDestination" id="title-destination">Select Destination</h1>
+          <!-- <button class="closeBtn" onclick="closeAddDestination()">x</button> -->
+        </div>
+        <!-- Hello world -->
+        <ul id="ul"></ul>
+        <p id="route"></p>
+      </div>
+
+
+      <div class="action">
+        <!-- <button type="button" class="cancel" onclick="closeAddDestination()">Cancel</button>
+        <button type="button" class="save" id="saveDest">Save Destination</button> -->
+      </div>
+
+    </dialog>
+
+      
+    <div id="dateTime"></div>
+
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+:root {
+    --brandColor: #b0ce88;
+    --brandColorGreen: #74b55a;
+    --armyGreen: #4b5320;
+}
+html {
+    overflow-x: hidden;
+    scroll-padding-top: 9rem;
+    scroll-behavior: smooth;
+}
+body {
+    overflow-x: hidden;
+    color: var(--brandColor);
+    }
+.wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+/* SIDEBAR */
+aside {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 35%;
+    background-color: var(--brandColor);
+    padding: 1rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    /* justify-content: space-between; */
+    align-items: center;
+}
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    background-color: var(--armyGreen);
+    width: fit-content;
+    margin: 0 auto;
+    padding: 10px 20px;
+    border-radius: 30px;
+}
+nav a {
+    text-decoration: none;
+    color: var(--brandColorGreen);
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+nav a:hover, nav a.active {
+    color: var(--contentcolor)
+}
+.brand {
+    font-family: 'Arial Black', sans-serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--armyGreen);
+    margin-top: 10rem;
+    text-align: center;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+}
+.logo {
+    width: 60%;
+    display: block;
+    margin: auto;
+}
+.tagline {
+    display: block;
+    color: var(--armyGreen);
+    text-align: center;
+}
+.locationBadge {
+    position: fixed;
+    bottom: 0;
+    gap: 4px;
+    letter-spacing: 1px;
+    text-align: center;
+}
+.locationBadge .label {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    color: var(--armyGreen);
+}
+.locationBadge .place {
+    font-weight: 600;
+    color: var(--armyGreen);
+}
+.locationBadge .coords {
+    font-size: 0.8rem;
+    color: var(--armyGreen);
+}
+
+/* Main Content */
+.mainContent {
+    width: 65%;
+    margin-left: 35%;
+    padding: 0;
+}
+.mainContent .heroSection {
+    background-image: url('../image/KyanjinRi.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 100vh;
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 35%;
+    width: 65%;
+    /* flex-direction: column; */
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    z-index: 1;
+}
+.mainContent .heroSection .featuredArticle {
+    background: var(--brandColor);
+    border-radius: 12px;
+    overflow: hidden;
+    width: 50%;
+    max-width: 800px;
+    box-shadow: 0 4px 8px var(--armyGreen);
+    cursor: pointer;
+}
+.mainContent .heroSection .featuredArticle .imageWrap {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+.mainContent .heroSection .featuredArticle .imageWrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+.mainContent .heroSection .featuredArticle:hover img {
+    transform: scale(1.05);
+}
+.mainContent .heroSection .featuredArticle .cardBody {
+    padding: 20px;
+    text-align: center;
+}
+.mainContent .heroSection .featuredArticle .cardBody .category {
+    display: inline-block;
+    color: var(--armyGreen);
+    opacity: 0.8;
+    letter-spacing: 1px;
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+}
+.mainContent .heroSection .featuredArticle .cardBody h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--armyGreen);
+}
+
+/* Travel Stories */
+.travelStories {
+    margin-top: 100vh;
+    padding: 80px 60px;
+    background-color: var(--brandColorGreen);
+    position: relative;
+    z-index: 2;
+}
+.travelStories .storyTitle {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    text-align: center;
+    color: var(--armyGreen)
+}
+.travelStories .storyGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+.travelStories .storyGrid .storyCard {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer; 
+    background-color: var(--brandColor);
+    border-radius: 12px;
+    box-shadow: 0 4px 8px var(--armyGreen);
+    overflow: hidden;
+}
+.travelStories .storyGrid .storyCard .wrapperImg {
+    overflow: hidden;
+}
+.travelStories .storyGrid .storyCard img {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.3s ease;
+}
+.travelStories .storyGrid .storyCard:hover img {
+    transform: scale(1.05);
+}
+.travelStories .storyGrid .storyCard .cardContent {
+    padding: 20px;
+    text-align: center;
+}
+.travelStories .storyGrid .storyCard .cardContent .category {
+    display: inline-block;
+    color: var(--armyGreen);
+    opacity: 0.8;
+    letter-spacing: 1px;
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+}
+.travelStories .storyGrid .storyCard .cardContent h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--armyGreen);
+}
+.travelStories .viewAll {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+.travelStories .viewAll .viewAllBtn {
+    color: var(--armyGreen);
+}
+.travelStories .viewAll .viewAllBtn:hover {
+    color: var(--brandColor);
+    transition: color 0.3s ease;
+}
+
+/* Itinerary Section */
+.itinerary {
+    padding: 80px 60px;
+    background-color: var(--armyGreen);
+    position: relative;
+    z-index: 3;
+}
+.itinerary .itineraryTitle {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    text-align: center;
+    color: var(--brandColor);
+}
+.itinerary .itineraryList {
+    display: flex;
+    flex-direction: column;
+}
+.itinerary .itineraryList .itineraryItem {
+    display: flex;
+    align-items: center;
+    padding: 40px 0;
+    border-bottom: 1px solid var(--brandColor);
+}
+.itinerary .itineraryList .itineraryItem .itineraryNum {
+    font-size: 6rem;
+    color: var(--brandColor);
+    /* width: 100px; */
+    margin-right: 8rem;
+}
+.itinerary .itineraryList .itineraryItem .itineraryDetails h3 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 15px ;
+}
+.itinerary .itineraryList .itineraryItem .itineraryDetails .date {
+    font-size: 1.2rem;
+    color: var(--brandColor);
+    display: block;
+    margin-bottom: 10px;
+}
+.itinerary .itineraryList .itineraryItem .itineraryDetails .description {
+    font-size: 1.2rem;
+    color: var(--brandColor);
+}
+.itinerary .itineraryList .itineraryItem .itineraryImg img {
+    width: 100%;
+    max-width: 200px;
+    margin-left: 9rem;
+    border-radius: 12px;
+}
+
+/* Footer Section */
+.footerSection {
+    position: relative;
+    background-color: var(--brandColorGreen);
+    color: var(--armyGreen);
+    padding: 40px 60px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 4;
+}
+.footerSection .footerBadge {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+.footerSection .footerHeading {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+.footerSection .footerNav {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+.footerSection .footerNav a {
+    color: var(--armyGreen);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+.footerSection .footerNav a:hover {
+    color: var(--brandColor);
+}
+.footerSection .socialLinks {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+.footerSection .socialLinks a {
+    color: var(--armyGreen);
+    font-size: 1.3rem;
+    transition: opacity 0.3s;
+}
+.footerSection .socialLinks a:hover {
+    opacity: 0.7;
+}
+
+
+
+header {
+    position: relative;
+    /* display: flex; */
+    /* justify-content: space-between; */
+    align-items: center;
+    /* padding: 10px 20px; */
+    z-index: 5;
+}
+
+#ourSlogan{
+    font-size: 1.2rem;
+    font-weight: normal;
+    
+}
+
+#button {
+    color: #fcf9ea;
+    background-color: var(--armyGreen);
+    border: none;
+    text-align: center;
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 8px 20px;
+    margin: 8px;
+    transition: background-color 1s ease;
+    /* position: relative; */
+}
+#button:hover{
+    color: var(--brandColor);
+    background-color: #21262d;
+}
+
+.toggle-theme {
+    color: #fcf9ea;
+    background-color: var(--brandColorGreen);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 2px;
+    transition: background-color 1s ease;
+    position: relative;
+}
+.toggle-theme:hover {
+    color: var(--brandColor);
+    background-color: #21262d;
+}
+
+#newDestination{
+    color: var(--brandColor);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: none;
+    background: none;
+    transform: translate(-50%, -50%);
+    
+}
+
+
+#ul a{
+    display: block;
+    font-size: 20px;
+    margin: 4px;
+    color: var(--brandColorGreen);
+    transition: .6s ease;
+}
+#ul a:hover{
+    color: var(--brandColor);
+}
+
+
+
+
+#dateTime{
+    position: fixed;
+    bottom: 0;
+    color: green;
+}
+
+/* Langtang Valley Trek */
+#info {
+    box-sizing: border-box;
+}
