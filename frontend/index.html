@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
   
-  <title>Node</title>
+  <title>Himalaya Trail</title>
 </head>
 
 <body>
@@ -15,8 +15,8 @@
     <aside class="sidebar">
       <nav>
         <ul>
-          <li><a href="#">Home</a></li>
-          <li><a href="#">Article</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="archive.html">Article</a></li>
           <li><a href="#">About</a></li>
         </ul>
       </nav>
@@ -30,7 +30,7 @@
       <div class="locationBadge">
         <span class="label">Currently in</span>
         <span class="place">Kathmandu, Nepal</span>
-        <span class="coords">12.4387657°N, 85.3043357°E</span>
+        <span class="coords">12.4387657&deg;N, 85.3043357&deg;E</span>
         <span class="timeBadge">Loading time...</span>
       </div>
     </aside>
@@ -53,7 +53,7 @@
         <h2 class="storyTitle">Latest Travel Stories</h2>
 
         <div class="storyGrid">
-          <article class="storyCard">
+          <!-- <article class="storyCard">
             <div class="wrapperImg">
               <img src="image/Langtang.jpg" width="100%" alt="Langtang">
             </div>
@@ -70,11 +70,11 @@
               <span class="category">Langtang Trek</span>
               <h2>Finding Peace in the Mountains of Langtang Valley</h2>
             </div>
-          </article>
+          </article> -->
         </div>
 
         <div class="viewAll">
-          <a href="#" class="viewAllBtn">View All Stories</a>
+          <a href="archive.html" class="viewAllBtn">View All Stories</a>
         </div>
       </section>
 
@@ -82,7 +82,7 @@
         <h2 class="itineraryTitle">Upcoming itinerary</h2>
 
         <div class="itineraryList">
-          <div class="itineraryItem">
+          <!-- <div class="itineraryItem">
             <div class="itineraryNum">01</div>
             <div class="itineraryDetails">
               <h3>Langtang Trek</h3>
@@ -125,7 +125,7 @@
             <div class="itineraryImg">
               <img src="image/LangtangTrek.jpg" alt="Langtang">
             </div>
-          </div>
+          </div> -->
         </div>
 
       </section>
@@ -135,8 +135,8 @@
         <h2 class="footerHeading">...into the himalaya</h2>
 
         <div class="footerNav">
-          <a href="#">Home</a>
-          <a href="#">Article</a>
+          <a href="index.html">Home</a>
+          <a href="archive.html">Article</a>
           <a href="#">About</a>
           <a href="#">Contact</a>
         </div>
@@ -158,8 +158,6 @@
         </header>
       </footer>
       
-      
-      
     </main>
 
     
@@ -173,11 +171,9 @@
           <h1 class="titleDestination" id="title-destination">Select Destination</h1>
           <!-- <button class="closeBtn" onclick="closeAddDestination()">x</button> -->
         </div>
-        <!-- Hello world -->
         <ul id="ul"></ul>
         <p id="route"></p>
       </div>
-
 
       <div class="action">
         <!-- <button type="button" class="cancel" onclick="closeAddDestination()">Cancel</button>
@@ -187,9 +183,7 @@
     </dialog>
 
       
-    <div id="dateTime"></div>
-
-  </div>
+    <div id="dateTime"></div></div>
 
   <script type="module" src="js/main.js"></script>
 </body>

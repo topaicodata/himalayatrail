@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  
+  <title>Node</title>
+</head>
+
+<body>
+  <div class="wrapper">
+    <aside class="sidebar">
+      <nav>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Article</a></li>
+          <li><a href="#">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebarContent">
+        <h1 class ="brand">Himalaya<br>Trail</h1>
+        <img src="image/HimalayaTrailFinal.png" alt="logo" class="logo">
+        <!-- <p class="tagline">...to the Himalayas</p> -->
+      </div>
+
+      <div class="locationBadge">
+        <span class="label">Currently in</span>
+        <span class="place">Kathmandu, Nepal</span>
+        <span class="coords">12.4387657°N, 85.3043357°E</span>
+        <span class="timeBadge">Loading time...</span>
+      </div>
+    </aside>
+
+     <main class="mainContent">
+ 
+      <section class="AllTravelStories">
+        <h2 class="storyTitle">Latest Travel Stories</h2>
+ 
+        <div class="storyGrid">
+          <!-- Filled dynamically by js/main.js from /api/data -->
+        </div>
+ 
+      </section>
+ 
+      <footer class="footerSection">
+        <span class="footerBadge">End of the trail</span>
+        <h2 class="footerHeading">...into the himalaya</h2>
+ 
+        <div class="footerNav">
+          <a href="index.html">Home</a>
+          <a href="archive.html">Article</a>
+          <a href="#">About</a>
+          <a href="#">Contact</a>
+        </div>
+ 
+        <div class="socialLinks">
+          <a href="#" aria-label="Instagram">
+            <i class="fa-brands fa-square-instagram"></i>
+          </a>
+          <a href="#" aria-label="Youtube">
+            <i class="fa-brands fa-youtube"></i>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <i class="fa-brands fa-facebook"></i>
+          </a>
+        </div>
+        <header>
+          <button class="addDestination" id="button">+ Plan a Trip</button>
+          <button class="toggle-theme" id="toggleTheme">🌟</button>
+        </header>
+      </footer>
+ 
+    </main>
+ 
+    <dialog id="newDestination">
+      <div class="addedDestination-content">
+        <div class="addedDestination-header">
+          <h1 class="titleDestination" id="title-destination">Select Destination</h1>
+        </div>
+        <ul id="ul"></ul>
+        <p id="route"></p>
+      </div>
+      <div class="action"></div>
+    </dialog>
+ 
+    <div id="dateTime"></div>
+ 
+  </div>
+ 
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

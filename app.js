@@ -4,20 +4,24 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 import { myDateTime, tasks, appName, slogan } from "./app/myModule.js";
+import { DBconnect } from "./app/db.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+// Only connects if MONGO_URI is set — otherwise the app keeps using the
+// in-memory `tasks` array from app/myModule.js.
+await DBconnect();
+
 app.use(cors());
+app.use(express.json());
 
 // Serve static files from the frontend directory
-app.use(express.static(path.join(__dirname, "./frontend")));
-// app.use("/app", express.static(path.join(__dirname, "app")));
+app.use(express.static(path.join(__dirname, "frontend")));
 
 app.get("/api/data", (req, res) => {
-  // console.log(req.user);
   res.json({
     datetime: myDateTime(),
     destination: tasks,
@@ -33,7 +37,7 @@ app.get("/api/data/:productID", (req, res) => {
   res.json(trek);
 });
 
-app.all("*", (req, res) => {
+app.use((req, res) => {
   res.status(404).send("<h1>Not found</h1>");
 });
 
