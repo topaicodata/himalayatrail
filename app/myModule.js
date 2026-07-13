@@ -6,10 +6,6 @@ function brand() {
 }
 brand();
 
-function myDateTime() {
-  return new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kathmandu' });
-}
-
 
 const tasks = [
   {
@@ -78,4 +74,4 @@ const tasks = [
   },
 ];
 
-export { myDateTime, tasks, appName, slogan };
+export { tasks, appName, slogan };

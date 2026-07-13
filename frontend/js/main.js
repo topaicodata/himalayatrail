@@ -6,30 +6,22 @@ console.log(id);
 // Live Clock
 function startClock() {
   const timeBadge = document.querySelector(".timeBadge");
-  const dateTimeEl = document.getElementById("dateTime");
-  if (!timeBadge && !dateTimeEl) return;
+  if (!timeBadge) return;
 
   function tick() {
     const now = new Date();
     const time = now.toLocaleTimeString("en-US", {
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      timeZone: "Asia/Kathmandu",
-    });
-    const full = now.toLocaleString("en-US", {
       weekday: "short",
-      month: "short",
-      day: "numeric",
       hour: "2-digit",
       minute: "2-digit",
+      // second: "2-digit",
       timeZone: "Asia/Kathmandu",
     });
+
     if (timeBadge) timeBadge.textContent = time;
-    if (dateTimeEl) dateTimeEl.textContent = full;
   }
   tick(); // Initial call to display the time immediately
-  setInterval(tick, 1000); // Update every second
+  setInterval(tick, 60000); // Update every minuite
 }
 
 // Theme toogle
@@ -100,7 +92,7 @@ function renderItinerary(container, tasks, limit) {
 }
 
 // Plan a trip dialog
-function setupDialog() {
+function setupDialog(tasks) {
   const dialog = document.getElementById("newDestination");
   const button = document.getElementById("button");
   if (!dialog || !button) return;
@@ -128,7 +120,7 @@ function setupDialog() {
       e.clientX >= rect.right &&
       e.clientY >= rect.top &&
       e.clientY >= rect.bottom;
-    if (!inside) dialog.closest();
+    if (!inside) dialog.close();
   });
 }
 
@@ -196,102 +188,3 @@ startClock();
 setupThemeToggle();
 renderTrekDetail();
 getData();
-
-// document.addEventListener("DOMContentLoaded", () => {
-  // API endpoint from backend
-  // fetch("/api/data")
-  //   .then((res) => res.json())
-  //   .then((data) => {
-  //     console.log("Data from API", data);
-
-      // const head = document.getElementById("header");
-      // if (head) {
-      //   head.innerHTML = data.name;
-      // }
-
-      // const slogan = document.createElement("div");
-      // if (slogan) {
-      //   slogan.id = "ourSlogan";
-      //   slogan.textContent = data.slogan;
-      //   head.appendChild(slogan);
-      // }
-
-      // const date = document.getElementById("dateTime");
-      // date.textContent = `Nepal Time: ${data.datetime}`;
-
-      // const dialog = document.getElementById("newDestination");
-      // const button = document.getElementById("button");
-
-      // button.addEventListener("click", () => {
-      //   dialog.showModal();
-
-      //   const ul = document.getElementById("ul");
-
-      //   data.destination.forEach((task) => {
-      //     const li = document.createElement("li");
-      //     const a = document.createElement("a");
-
-      //     a.textContent = task.title;
-      //     a.href = `langtangTrek.html?id=${task.id}`;
-
-      //     li.appendChild(a);
-      //     ul.appendChild(li);
-      //   });
-
-      //   function closeAddDestination() {
-      //     dialog.close();
-      //   }
-      //   dialog.addEventListener("click", function (event) {
-      //     if (event.target === this) {
-      //       closeAddDestination();
-      //     }
-      //   });
-
-      //   data.destination.find((task) => {
-      //     task.id == id;
-      //   });
-      //   console.log(id);
-
-      // });
-    // });
-// });
-
-// langtang trek
-
-// import { tasks } from "../../app/myModule.js";
-// console.log(tasks);
-
-
-
-
-// async function getData() {
-//   try {
-//     const response = await fetch("api/data");
-//     const data = await response.json();
-
-//     console.log("Data from API", data);
-
-//     // Click event "Plan a trip"
-//     const dialog = document.getElementById("newDestination");
-//     const button = document.getElementById("button");
-
-//     if (button) {
-//       button.addEventListener("click", () => {
-//         dialog.showModal();
-//         const ul = document.getElementById("ul");
-//         data.destination.forEach((task) => {
-//           const li = document.createElement("li");
-//           const a = document.createElement("a");
-//           a.textContent = task.title;
-//           a.href = `langtangTrek.html?id=${task.id}`;
-//           li.appendChild(a);
-//           ul.appendChild(li);
-//         });
-//         });
-//     }
-    
-//   } catch (err) {
-//     console.error("Failed to load data", err);
-//   }
-// }
-// getData();

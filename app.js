@@ -3,7 +3,7 @@ import cors from "cors";
 import path from "path";
 import { fileURLToPath } from "url";
 
-import { myDateTime, tasks, appName, slogan } from "./app/myModule.js";
+import { tasks, appName, slogan } from "./app/myModule.js";
 import { DBconnect } from "./app/db.js";
 
 const app = express();
@@ -23,7 +23,6 @@ app.use(express.static(path.join(__dirname, "frontend")));
 
 app.get("/api/data", (req, res) => {
   res.json({
-    datetime: myDateTime(),
     destination: tasks,
     name: appName,
     tagline: slogan

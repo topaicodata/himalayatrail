@@ -15,8 +15,8 @@ html {
 }
 body {
     overflow-x: hidden;
-    color: var(--brandColor);
-    }
+    color: var(--armyGreen);
+}
 .wrapper {
     display: flex;
     min-height: 100vh;
@@ -79,7 +79,7 @@ nav a:hover, nav a.active {
     position: fixed;
     bottom: 0;
     gap: 4px;
-    letter-spacing: 1px;
+    letter-spacing: 2.5px;
     text-align: center;
 }
 .locationBadge .label {
@@ -427,27 +427,21 @@ header {
     display: block;
     font-size: 20px;
     margin: 4px;
-    color: var(--brandColorGreen);
+    color: var(--armyGreen);
     text-decoration: none;
     transition: .6s ease;
 }
 #ul a:hover{
-    color: var(--brandColor);
+    color: var(--brandColorGreen);
 }
 
 
-
-
-#dateTime{
-    position: fixed;
-    bottom: 0;
-    right: 10px;
+.timeBadge {
     color: var(--armyGreen);
-    background: var(--brandColor);
-    padding: 4px 10px;
+    background : var(--brandColorGreen);
+    padding: 2px 5px;
     border-radius: 6px 6px 0 0;
     font-size: 0.85rem;
-    z-index: 10;
 }
 
 /* LangtangTrek.html */
@@ -559,4 +553,179 @@ body.dark-theme .locationBadge .coords,
 body.dark-theme .cardContent h2,
 body.dark-theme .cardContent .category {
     color: var(--brandColor);
+}
+
+@media (max-width: 1024px) {
+    aside {
+        width: 40%;
+        padding: 1rem 2rem;
+    }
+    .mainContent {
+        width: 60%;
+        margin-left: 40%;
+    }
+    .mainContent .heroSection {
+        left: 40%;
+        width: 60%;
+    }
+    .brand {
+        margin-top: 6rem;
+        font-size: clamp(2.5rem, 6vw, 4rem);
+    }
+    .itinerary .itineraryList .itineraryItem .itineraryNum {
+        font-size: 4.5rem;
+        margin-right: 3rem;
+    }
+    .itinerary .itineraryList .itineraryItem .itineraryImg img {
+        margin-left: 3rem;
+        max-width: 160px;
+    }
+    .travelStories, .itinerary, .footerSection, .AllTravelStories {
+        padding: 60px 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .wrapper {
+        flex-direction: column;
+    }
+    aside {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 2rem 1.5rem 1.5rem;
+    }
+    .brand {
+        margin-top: 1rem;
+    }
+    .logo {
+        width: 40%;
+    }
+    .locationBadge {
+        position: static;
+        margin-top: 1.5rem;
+    }
+    .mainContent {
+        width: 100%;
+        margin-left: 0;
+    }
+    .mainContent .heroSection {
+        display: none;
+        /* position: relative;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 60vh;
+        background-attachment: scroll;
+        padding: 20px; */
+    }
+    .mainContent .heroSection .featuredArticle {
+        width: 90%;
+    }
+    .travelStories {
+        margin-top: 0;
+    }
+    .travelStories, .itinerary, .footerSection, .AllTravelStories {
+        padding: 40px 20px;
+    }
+    .storyGrid, .AllTravelStories .storyGrid {
+        grid-template-columns: 1fr;
+    }
+    .itinerary .itineraryList .itineraryItem {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 30px 0;
+    }
+    .itinerary .itineraryList .itineraryItem .itineraryNum {
+        font-size: 3rem;
+        margin-right: 0;
+    }
+    .itinerary .itineraryList .itineraryItem .itineraryDetails h3 {
+        font-size: 1.8rem;
+    }
+    .itinerary .itineraryList .itineraryItem .itineraryImg img {
+        margin-left: 0;
+        max-width: 100%;
+        height: 180px;
+        object-fit: cover;
+    }
+    nav ul {
+        gap: 12px;
+        padding: 8px 16px;
+    }
+    #newDestination {
+        max-width: 90%;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .brand {
+        font-size: clamp(2rem, 8vw, 3rem);
+    }
+    .storyTitle,
+    .itinerary .itineraryTitle {
+        font-size: 1.8rem;
+        margin-bottom: 24px;
+    }
+    .storyCard .cardContent h2 {
+        font-size: 1.2rem;
+    }
+    .mainContent .heroSection {
+        height: 50vh;
+    }
+    .mainContent .heroSection .featuredArticle .cardBody h2 {
+        font-size: 1.2rem;
+    }
+    .itinerary .itineraryList .itineraryItem .itineraryDetails h3 {
+        font-size: 1.4rem;
+    }
+    .itinerary .itineraryList .itineraryItem .itineraryDetails .description {
+        font-size: 1rem;
+    }
+    .footerSection .footerNav {
+        gap: 16px;
+        font-size: 0.9rem;
+    }
+    #button, .toggle-theme {
+        padding: 8px 14px;
+        font-size: 0.9rem;
+    }
+    /* trek.html detail page */
+    .trekNav {
+        padding: 16px 20px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    #info {
+        padding: 10px 20px 60px;
+    }
+    .trekHero {
+        height: 200px;
+    }
+    #info h1 {
+        font-size: 1.8rem;
+    }
+    .trekDescription {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 360px) {
+    aside {
+        padding: 1.5rem 1rem 1rem;
+    }
+    .locationBadge {
+        letter-spacing: 1px;
+    }
+    .storyCard .cardContent,
+    .mainContent .heroSection .featuredArticle .cardBody {
+        padding: 14px;
+    }
+    nav ul {
+        gap: 8px;
+        padding: 6px 12px;
+        font-size: 0.9rem;
+    }
 }
