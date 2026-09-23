@@ -1,3 +1,14 @@
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    box-shadow: none;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+    background: #888;
+}
+    
 *{
     margin: 0;
     padding: 0;
@@ -98,6 +109,7 @@ nav a:hover, nav a.active {
 }
 
 /* Main Content */
+
 .mainContent {
     width: 65%;
     margin-left: 35%;
@@ -119,6 +131,79 @@ nav a:hover, nav a.active {
     padding: 40px;
     z-index: 1;
 }
+.mainContent .heroSection form {
+    position: relative;
+    background: var(--brandColor);
+    border-radius: 12px;
+    box-shadow: 0 4px 8px var(--armyGreen);
+    padding: 30px;
+    max-width: 800px;
+    max-height: 600px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-align: left;
+    overflow-y: auto;
+}
+.mainContent .heroSection form[hidden] {
+    display: none;
+}
+.mainContent .heroSection form .heroFormClose {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+.mainContent .heroSection form input, select, textarea {
+    padding: 11px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--armyGreen);
+    /* border: 1px solid transparent; */
+    color: var(--armyGreen);
+    background: var(--brandColorGreen);
+    font-size: 1rem;
+    resize: vertical;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.mainContent .heroSection form textarea {
+    min-height: 80px;
+}
+.mainContent .heroSection form h2 {
+    color: var(--armyGreen);
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+}
+.mainContent .heroSection form label {
+    color: var(--armyGreen);
+    font-weight: 600;
+    margin-bottom: 4px;
+    font-size: 1rem;
+}
+.mainContent .heroSection form .heroFormSubmit {
+    background: var(--armyGreen);
+    color: #fcf9ea;
+    border: none;
+    text-align: center;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 8px;
+    transition: background-color 1s ease;
+    font-size: 1rem;
+}
+.mainContent .heroSection form .heroFormSubmit:hover {
+    color: var(--brandColor);
+    background-color: #21262d;
+}
+
+
+
 .mainContent .heroSection .featuredArticle {
     background: var(--brandColor);
     border-radius: 12px;
@@ -286,6 +371,7 @@ nav a:hover, nav a.active {
     flex: 1;
 }
 .itinerary .itineraryList .itineraryItem .itineraryDetails h3 {
+    color: var(--brandColor);
     font-size: 2.5rem;
     font-weight: 600;
     margin-bottom: 15px ;
@@ -405,6 +491,11 @@ header {
 
 /* Dialog */
 #newDestination{
+    position: fixed;
+    top: 50%;
+    left: 67.5%;
+    transform: translate(-50%, -50%);
+    margin: 0;
     color: var(--brandColor);
     background: var(--brandColor);
     border: none;
@@ -585,7 +676,7 @@ body.dark-theme .cardContent .category {
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
     .wrapper {
         flex-direction: column;
     }
@@ -610,14 +701,17 @@ body.dark-theme .cardContent .category {
         margin-left: 0;
     }
     .mainContent .heroSection {
-        display: none;
-        /* position: relative;
+        /* display: none; */
+        position: relative;
         top: 0;
         left: 0;
         width: 100%;
         height: 60vh;
         background-attachment: scroll;
-        padding: 20px; */
+        padding: 20px;
+    }
+    .mainContent .heroSection form {
+        max-height: 400px;
     }
     .mainContent .heroSection .featuredArticle {
         width: 90%;
@@ -631,6 +725,7 @@ body.dark-theme .cardContent .category {
     .storyGrid, .AllTravelStories .storyGrid {
         grid-template-columns: 1fr;
     }
+
     .itinerary .itineraryList .itineraryItem {
         flex-direction: column;
         align-items: flex-start;

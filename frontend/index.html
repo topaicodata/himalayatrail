@@ -47,6 +47,54 @@
             <h2>Wild Camping Along Chisapani</h2>
           </div>
         </div>
+
+        <form id="heroForm" class="heroForm" hidden>
+          <button type="button" class="heroFormClose" id="heroFormClose" aria-label="Close form">
+            &times;
+          </button>
+          <h2>Plan Your Trip</h2>
+
+          <label for="heroName">Full Name:</label>
+          <input type="text" id="heroName" name="heroName" required>
+          
+          <label for="heroEmail">Email:</label>
+          <input type="email" id="heroEmail" name="heroEmail" required>
+          
+          <label for="heroAddress">Contact Address:</label>
+          <input type="text" id="heroAddress" name="heroAddress" required>
+          
+          <label for="heroCity">City:</label>
+          <input type="text" id="heroCity" name="heroCity" required>
+          
+          <label for="heroCountry">Country:</label>
+          <input type="text" id="heroCountry" name="heroCountry" required>
+          
+          <label for="heroContact">Contact Number:</label>
+          <input type="text" id="heroContact" name="heroContact" required>
+
+          <label for="heroTraveller">Number of travellers:</label>
+          <input type="text" id="heroTraveller" name="heroTraveller" required>
+
+          <label for="heroMessage">Message:</label>
+          <textarea id="heroMessage" name="heroMessage" rows="4" placeholder="Tell us about your travel dates or special requests..." min-height="100px"></textarea>
+
+          <label for="heroTrek">Trip Destination:</label>
+          <select id="heroTrek" name="heroTrek">
+            <option value="">Loading treks...</option>
+          </select>
+
+          <!-- <label for="heroTrekTime">Trip Duration:</label> -->
+          
+          <label for="heroTrekStart">Start date for your trip</label>
+          <input type="date" id="heroTrekStart" name="heroTrekStart" required>
+
+          <label for="heroTrekEnd">End date for your trip</label>
+          <input type="date" id="heroTrekEnd" name="heroTrekEnd" required>
+
+
+          <button type="submit" class="heroFormSubmit">Submit</button>
+          <p class="heroFormNote" id="heroFormNote"></p>
+        </form>
       </section>
 
       <section class="travelStories">

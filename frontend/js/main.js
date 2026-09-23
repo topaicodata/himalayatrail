@@ -93,35 +93,111 @@ function renderItinerary(container, tasks, limit) {
 
 // Plan a trip dialog
 function setupDialog(tasks) {
-  const dialog = document.getElementById("newDestination");
+  // const dialog = document.getElementById("newDestination");
   const button = document.getElementById("button");
-  if (!dialog || !button) return;
+  const heroForm = document.getElementById("heroForm");
+  const trekSelect = document.getElementById("heroSelect");
+  const note = document.getElementById("heroFormNote");
+  const closeBtn = document.getElementById("heroFormClose")
+  const featuredArticle = document.querySelector(".heroSection .featuredArticle");
 
-  const ul = document.getElementById("ul");
+  if (!button || !heroForm) return;
 
-  button.addEventListener("click", () => {
-    ul.innerHTML = ""; // Clear previous list items
+  if (trekSelect) {
+    trekSelect.innerHTML = "";
     tasks.forEach((task) => {
-      const li = document.createElement("li");
-      const a = document.createElement("a");
-      a.textContent = task.title;
-      a.href = `langtangTrek.html?id=${task.id}`;
-      li.appendChild(a);
-      ul.appendChild(li);
+      const option = document.createElement("option");
+      option.value = task.id;
+      option.textContent = task.title;
+      trekSelect.appendChild(option);
     });
-    dialog.showModal();
+  }
+
+  function openForm() {
+    heroForm.hidden = false;
+    if (featuredArticle) featuredArticle.hidden = true;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function closeForm() {
+    heroForm.hidden = true;
+    if (featuredArticle) featuredArticle.hidden = false;
+    if (note) note.textContent = "";
+
+  }
+
+  button.addEventListener("click", openForm);
+  if (closeBtn) closeBtn.addEventListener("click", closeForm);
+
+  heroForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("heroName").value;
+    const trekTitle = trekSelect?.options[trekSelect.selectedIndex].textContent;
+    if (note) note.textContent = `Thank you, ${name}! Your trip to ${trekTitle} will be planned.`;
+    heroForm.reset();
   });
+
+  async function populateTrekSelect() {
+    const trekSelect = document.getElementById("heroTrek");
+    if (!trekSelect) return;
+    try {
+      const response = await fetch("/api/data");
+      const data = await response.json();
+      trekSelect.innerHTML = "";
+      data.destination.forEach((task) => {
+        const option = document.createElement("option");
+        option.value = task.id;
+        option.textContent = task.title;
+        trekSelect.appendChild(option);
+      });
+    } catch (err) {
+      console.error("Failed to load treks for the form", err);
+      trekSelect.innerHTML = "<option value=''>Failed to load treks</option>";
+    }
+  }
+  populateTrekSelect();
+
+  function setupTripDates() {
+    const startInput = document.getElementById("heroTrekStart");
+    const endInput = document.getElementById("heroTrekEnd");
+    if (!startInput || !endInput) return;
+
+    const today = new Date().toISOString().split("T")[0];
+    startInput.min = today;
+
+    startInput.addEventListener("change", () => {
+      endInput.min = startInput.value;
+      if (endInput.value && endInput.value < startInput.value) {
+        endInput.value = startInput.value;
+      }
+    });
+  }
+  setupTripDates();
+
+  // const ul = document.getElementById("ul");
+
+  // button.addEventListener("click", () => {
+  //   ul.innerHTML = ""; // Clear previous list items
+  //   tasks.forEach((task) => {
+  //     const li = document.createElement("li");
+  //     const a = document.createElement("a");
+  //     a.textContent = task.title;
+  //     a.href = `langtangTrek.html?id=${task.id}`;
+  //     li.appendChild(a);
+  //     ul.appendChild(li);
+  //   });
+  //   dialog.showModal();
+  // });
 
   // Close when clocking the backdrop outside the dialog content box
-  dialog.addEventListener("click", (e) => {
-    const rect = dialog.getBoundingClientRect();
-    const inside =
-      e.clientX >= rect.left &&
-      e.clientX >= rect.right &&
-      e.clientY >= rect.top &&
-      e.clientY >= rect.bottom;
-    if (!inside) dialog.close();
-  });
+  // dialog.addEventListener("click", (e) => {
+  //   const rect = dialog.getBoundingClientRect();
+  //   const inside =
+  //     e.clientX >= rect.left &&
+  //     e.clientX <= rect.right &&
+  //     e.clientY >= rect.top &&
+  //     e.clientY <= rect.bottom;
+  //   if (!inside) dialog.close();
+  // });
 }
 
 // Trek detail page
