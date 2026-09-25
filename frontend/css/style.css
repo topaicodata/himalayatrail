@@ -16,8 +16,8 @@
 }
 :root {
     --brandColor: #b0ce88;
-    --brandColorGreen: #74b55a;
-    --armyGreen: #4b5320;
+    --brandColorGreen: #4b5320;
+    --armyGreen: #003700;
 }
 html {
     overflow-x: hidden;
@@ -50,7 +50,7 @@ nav ul {
     display: flex;
     gap: 20px;
     justify-content: center;
-    background-color: var(--armyGreen);
+    background-color: var(--brandColorGreen);
     width: fit-content;
     margin: 0 auto;
     padding: 10px 20px;
@@ -58,33 +58,36 @@ nav ul {
 }
 nav a {
     text-decoration: none;
-    color: var(--brandColorGreen);
+    color: var(--brandColor);
     font-weight: 500;
     transition: color 0.3s ease;
 }
 nav a:hover, nav a.active {
-    color: var(--contentcolor)
+    color: var(--armyGreen);
 }
 .brand {
-    font-family: 'Arial Black', sans-serif;
-    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-family: 'Open Sans', sans-serif;
+    font-size: clamp(3rem, 4vw, 5rem);
     font-weight: 900;
     line-height: 0.95;
     color: var(--armyGreen);
-    margin-top: 10rem;
+    /* margin-top: 4rem; */
     text-align: center;
     letter-spacing: -0.03em;
-    text-transform: uppercase;
+}
+.brand span {
+    color: var(--brandColorGreen)
 }
 .logo {
-    width: 60%;
+    width: 50%;
     display: block;
-    margin: auto;
+    margin: 40px auto;
 }
 .tagline {
     display: block;
     color: var(--armyGreen);
     text-align: center;
+    padding: 10px;
 }
 .locationBadge {
     position: fixed;
@@ -137,8 +140,8 @@ nav a:hover, nav a.active {
     border-radius: 12px;
     box-shadow: 0 4px 8px var(--armyGreen);
     padding: 30px;
-    max-width: 800px;
-    max-height: 600px;
+    max-width: 700px;
+    max-height: 500px;
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -158,11 +161,12 @@ nav a:hover, nav a.active {
     font-size: 1.2rem;
     cursor: pointer;
 }
-.mainContent .heroSection form input, select, textarea {
+.mainContent .heroSection form input,
+.mainContent .heroSection form select,
+.mainContent .heroSection form textarea {
     padding: 11px 14px;
     border-radius: 8px;
     border: 1px solid var(--armyGreen);
-    /* border: 1px solid transparent; */
     color: var(--armyGreen);
     background: var(--brandColorGreen);
     font-size: 1rem;
@@ -259,7 +263,7 @@ nav a:hover, nav a.active {
     font-weight: 700;
     margin-bottom: 40px;
     text-align: center;
-    color: var(--armyGreen)
+    color: var(--brandColor);
 }
 .storyGrid {
     display: grid;
@@ -318,14 +322,15 @@ nav a:hover, nav a.active {
     margin-top: 50px;
 }
 .travelStories .viewAll .viewAllBtn {
-    color: var(--armyGreen);
+    color: var(--brandColor);
     text-decoration: none;
     font-weight: 600;
-    border-bottom: 1px solid var(--armyGreen);
+    border-bottom: 1px solid var(--brandColor);
     padding-bottom: 2px;
 }
 .travelStories .viewAll .viewAllBtn:hover {
-    color: var(--brandColor);
+    border-bottom: 1px solid var(--armyGreen);
+    color: var(--armyGreen);
     transition: color 0.3s ease;
 }
 
@@ -398,7 +403,7 @@ nav a:hover, nav a.active {
 .footerSection {
     position: relative;
     background-color: var(--brandColorGreen);
-    color: var(--armyGreen);
+    color: var(--brandColor);
     padding: 40px 60px;
     text-align: center;
     display: flex;
@@ -423,12 +428,12 @@ nav a:hover, nav a.active {
     margin-bottom: 40px;
 }
 .footerSection .footerNav a {
-    color: var(--armyGreen);
+    color: var(--brandColor);
     text-decoration: none;
     transition: color 0.3s;
 }
 .footerSection .footerNav a:hover {
-    color: var(--brandColor);
+    color: var(--armyGreen);
 }
 .footerSection .socialLinks {
     display: flex;
@@ -528,7 +533,7 @@ header {
 
 
 .timeBadge {
-    color: var(--armyGreen);
+    color: var(--brandColor);
     background : var(--brandColorGreen);
     padding: 2px 5px;
     border-radius: 6px 6px 0 0;
@@ -638,6 +643,7 @@ body.dark-theme #newDestination {
     background-color: #2b3320;
 }
 body.dark-theme .brand,
+body.dark-theme .tagline,
 body.dark-theme .locationBadge .place,
 body.dark-theme .locationBadge .label,
 body.dark-theme .locationBadge .coords,
@@ -646,7 +652,7 @@ body.dark-theme .cardContent .category {
     color: var(--brandColor);
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1032px) {
     aside {
         width: 40%;
         padding: 1rem 2rem;
@@ -660,8 +666,7 @@ body.dark-theme .cardContent .category {
         width: 60%;
     }
     .brand {
-        margin-top: 6rem;
-        font-size: clamp(2.5rem, 6vw, 4rem);
+        font-size: clamp(2.5rem, 2vw, 4rem);
     }
     .itinerary .itineraryList .itineraryItem .itineraryNum {
         font-size: 4.5rem;
@@ -685,9 +690,6 @@ body.dark-theme .cardContent .category {
         height: auto;
         position: relative;
         padding: 2rem 1.5rem 1.5rem;
-    }
-    .brand {
-        margin-top: 1rem;
     }
     .logo {
         width: 40%;

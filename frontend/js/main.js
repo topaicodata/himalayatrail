@@ -3,6 +3,27 @@ const params = new URLSearchParams(window.location.search);
 const id = params.get("id");
 console.log(id);
 
+async function BrandName() {
+  const brand = document.querySelector(".brand");
+  const tagline = document.querySelector(".tagline");
+  if (!brand) return;
+  try {
+    const response = await fetch("/api/data");
+    const data = await response.json();
+    const appName = data.name;
+    const slogan = data.tagline;
+    brand.innerHTML = appName.replace(
+      /Trail/i,
+      '<span>Trail</span>'
+    );
+    tagline.textContent = slogan;
+    // brand.innerHTML = appName + "<br>" + slogan;
+  } catch (err) {
+    console.error("Failed to load brand name", err);
+  }
+} 
+BrandName();
+
 // Live Clock
 function startClock() {
   const timeBadge = document.querySelector(".timeBadge");
@@ -24,12 +45,12 @@ function startClock() {
   setInterval(tick, 60000); // Update every minuite
 }
 
-// Theme toogle
+// Theme toggle
 function setupThemeToggle() {
-  const toogle = document.getElementById("toogleTheme");
-  if (!toogle) return;
+  const toggle = document.getElementById("toggleTheme");
+  if (!toggle) return;
 
-  toogle.addEventListener("click", () => {
+  toggle.addEventListener("click", () => {
     document.body.classList.toggle("dark-theme");
   });
 }
@@ -39,7 +60,7 @@ function setupThemeToggle() {
 function buildStoryCards(tasks) {
   const a = document.createElement("a");
   a.href = `langtangTrek.html?id=${tasks.id}`;
-  a.classList = "storyCardLink";
+  a.className = "storyCardLink";
 
   a.innerHTML = `
     <article class="storyCard">
@@ -66,7 +87,7 @@ function renderStoryGrid(container, tasks, limit) {
 function buildItinerary(tasks, index) {
   const a = document.createElement("a");
   a.href = `langtangTrek.html?id=${tasks.id}`;
-  a.classList = "itineraryCardLink";
+  a.className = "itineraryCardLink";
 
   a.innerHTML = `
     <div class="itineraryItem">
@@ -96,7 +117,7 @@ function setupDialog(tasks) {
   // const dialog = document.getElementById("newDestination");
   const button = document.getElementById("button");
   const heroForm = document.getElementById("heroForm");
-  const trekSelect = document.getElementById("heroSelect");
+  const trekSelect = document.getElementById("heroTrek");
   const note = document.getElementById("heroFormNote");
   const closeBtn = document.getElementById("heroFormClose")
   const featuredArticle = document.querySelector(".heroSection .featuredArticle");
