@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+  <title>Front Desk | Himalaya Trail</title>
+</head>
+
+<body class="adminPage">
+
+  <div class="wrapper">
+
+    <aside class="sidebar">
+      <a href="index.html" class="mainPage">HimalayaTrail</a>
+      <header>Admin</header>
+
+      <div class="sidebarContent">
+        <img src="image/himalayatraill_.png" alt="logo" class="logo">
+        <!-- <h1 class ="brand">Himalaya<span>Trail</span></h1> -->
+        <h1 class ="brand"></h1>
+        <p class="tagline"></p>
+        <!-- <p class="tagline">...to the Himalayas</p> -->
+      </div>
+      
+      <div class="locationBadge">
+        <span class="label">Currently in</span>
+        <span class="place">Kathmandu, Nepal</span>
+        <span class="coords">27.4387657&deg;N, 85.3043357&deg;E</span>
+        <span class="timeBadge">Loading time...</span>
+      </div>
+    </aside>
+
+    <main class="mainContent">
+      <!-- Admin panel architecture: Login Gate -->
+      <div class="loginGate" id="loginGate">
+        <form id="loginForm" class="loginCard">
+          <h1>Front desk</h1>
+          <p>Enter the admin key to open the booking desk</p>
+          <input type="password" id="adminKeyInput" placeholder="Admin key" required>
+          <button type="submit" id="button">Enter</button>
+          <p class="loginError" id="loginError"></p>
+        </form>
+      </div>
+
+      <div class="adminWrap" id="adminApp" hidden>
+        <!-- Admin Dashboard -->
+        <nav class="adminNav">
+            <div class="adminNavRight">
+                <span class="adminDate" id="adminDate"></span>
+                <button id="logoutBtn" class="logoutBtn">Log out</button>
+            </div>
+        </nav>
+  
+        <header class="adminHeader">
+          <h1>Front desk</h1>
+          <p>Takewalk-in sales and manage trip request from the website.</p>
+        </header>
+        <!-- Statistics: Displays pending, confirmed, and revenue information -->
+        <section class="statStrip">
+          <div class="statBlock">
+            <span class="statNum" id="statPending">0</span>
+            <span class="statLabel">Pending Requests</span>
+          </div>
+  
+          <div class="statBlock">
+            <span class="statNum" id="statConfirmed">0</span>
+            <span class="statLabel">Approved Requests</span>
+          </div>
+  
+          <div class="statBlock">
+            <span class="statNum" id="statRevenue">0</span>
+            <span class="statLabel">Booked revenue</span>
+          </div>
+        </section>
+        <!-- Tabs: Switch between POS and booking management interface -->
+        <div class="adminTabs">
+          <button class="adminTabBtn" data-tab="sale">New Sale</button>
+          <button class="adminTabBtn" data-tab="requests">Trip Requests</button>
+        </div>
+        <!-- POS Form: Record walk-in customers and trekking sales -->
+        <section class="adminPanel" id="panelSale">
+          <form id="posForm" class="posForm">
+
+            <div class="posFormRow">
+              <label for="posTrek">Trek</label>
+              <select id="posTrek" required>
+                <option value="">Loading Trek...</option>
+              </select>
+            </div>
+  
+            <div class="posFormRow posFormSplit">
+              <div>
+                <label for="posTravellers">Travellers</label>
+                <input type="number" id="posTravellers" min="1" value="1" required>
+              </div>
+              <div>
+                <label for="posStart">Start Date</label>
+                <input type="date" id="posStart" required>
+              </div>
+            </div>
+
+            <div class="posFormRow">
+              <label for="posEnd">End Date</label>
+              <input type="date" id="posEnd" required>
+            </div>
+            
+            <div class="posFormSplit">
+              <div>
+                <label for="posName">Guest Name</label>
+                <input type="text" id="posName" placeholder="Guest name" required>
+              </div>
+              <div>
+                <label for="posContact">Contact Number</label>
+                <input type="text" id="posContact" placeholder="Contact number">
+              </div>
+            </div>
+            
+            <div class="posFormRow">
+              <label for="posEmail">Email</label>
+              <input type="email" id="posEmail" placeholder="Email address">
+            </div>
+            <!-- Package options -->
+            <h3>Package Options</h3>
+
+            <div class="posFormRow">
+              <label for="posAccommodation">Accommodation</label>
+              <select id="posAccommodation">
+                <option value="Standard">Standard</option>
+                <option value="Deluxe">Deluxe</option>
+                <option value="Luxury">Luxury</option>
+              </select>
+            </div>
+
+            <div class="posFormRow">
+              <label for="posAirport">Airport Pickup</label>
+              <select id="posAirport">
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+
+            <div class="posFormRow">
+              <label for="posTransport">Transportation</label>
+              <select id="posTransport">
+                <option value="public">Public</option>
+                <option value="private">Private</option>
+              </select>
+            </div>
+
+            <div class="posFormRow">
+              <label for="posGuide">Guide</label>
+              <select id="posGuide">
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+
+            <div class="posFormRow">
+              <label for="posPorter">Porter</label>
+              <select id="posPorter">
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+
+            <div class="posFormRow">
+              <label for="posCamping">Outdoor Camping</label>
+              <select id="posCamping">
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+
+            <div class="posFormRow">
+              <label for="posMotorcycle">Motorcycle Tour</label>
+              <select id="posMotorcycle">
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+
+            <div class="posTotal">
+              <span>Total due</span>
+              <span id="posTotalAmount">$0</span>
+            </div>
+            
+            <button type="submit" class="posSubmit">Record Sale</button>
+            <p class="posNote" id="posNote"></p>
+            
+          </form>
+        </section>
+        <!-- Trip Requests Panel: Displays booking records and action for confirming, cancelling and deleting -->
+        <section class="adminPanel" id="panelRequests" hidden>
+          <div class="tableWrap">
+            <table class="bookingsTable" id="bookingsTable">
+              <thead>
+                <tr>
+                  <th>Guest</th>
+                  <th>Trek</th>
+                  <th>Dates</th>
+                  <th>Travellers</th>
+                  <th>Total</th>
+                  <th>Source</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="bookingsBody">
+                <tr><td colspan="8">Loading trip requests...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+      
+    </main>
+
+    
+    <dialog id="newDestination">
+      
+      <div class="addedDestination-content">
+        <div class="addedDestination-header">
+          <h1 class="titleDestination" id="title-destination">Select Destination</h1>
+          <!-- <button class="closeBtn" onclick="closeAddDestination()">x</button> -->
+        </div>
+        <ul id="ul"></ul>
+        <p id="route"></p>
+      </div>
+
+      <div class="action">
+        <!-- <button type="button" class="cancel" onclick="closeAddDestination()">Cancel</button>
+        <button type="button" class="save" id="saveDest">Save Destination</button> -->
+      </div>
+
+    </dialog>
+
+  </div>  
+  <script type="module" src="js/admin.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

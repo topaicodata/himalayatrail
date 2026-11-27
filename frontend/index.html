@@ -21,7 +21,7 @@
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="archive.html">Article</a></li>
-          <li><a href="#">About</a></li>
+          <li><a href="about.html">About</a></li>
         </ul>
       </nav>
 
@@ -32,6 +32,8 @@
         <p class="tagline"></p>
         <!-- <p class="tagline">...to the Himalayas</p> -->
       </div>
+
+      <button class="addDestination" id="button">+ Plan a Trip</button>
 
       <div class="locationBadge">
         <span class="label">Currently in</span>
@@ -86,11 +88,9 @@
 
           <label for="heroTrek">Trip Destination:</label>
           <select id="heroTrek" name="heroTrek">
-            <option value="">Loading treks...</option>
+            <option value=""></option>
           </select>
 
-          <!-- <label for="heroTrekTime">Trip Duration:</label> -->
-          
           <label for="heroTrekStart">Start date for your trip</label>
           <input type="date" id="heroTrekStart" name="heroTrekStart" required>
 
@@ -131,7 +131,8 @@
           <a href="index.html">Home</a>
           <a href="archive.html">Article</a>
           <a href="#">About</a>
-          <a href="#">Contact</a>
+          <a href="admin.html">Contact</a>
+          <a href="admin.html">Admin</a>
         </div>
 
         <div class="socialLinks">
@@ -146,31 +147,12 @@
           </a>
         </div>
         <header>
-          <button class="addDestination" id="button">+ Plan a Trip</button>
+          <!-- <button class="addDestination" id="button">+ Plan a Trip</button> -->
           <button class="toggle-theme" id="toggleTheme">🌟</button>
         </header>
       </footer>
       
     </main>
-
-    
-    <dialog id="newDestination">
-      
-      <div class="addedDestination-content">
-        <div class="addedDestination-header">
-          <h1 class="titleDestination" id="title-destination">Select Destination</h1>
-          <!-- <button class="closeBtn" onclick="closeAddDestination()">x</button> -->
-        </div>
-        <ul id="ul"></ul>
-        <p id="route"></p>
-      </div>
-
-      <div class="action">
-        <!-- <button type="button" class="cancel" onclick="closeAddDestination()">Cancel</button>
-        <button type="button" class="save" id="saveDest">Save Destination</button> -->
-      </div>
-
-    </dialog>
 
   </div>  
   <script type="module" src="js/main.js"></script>

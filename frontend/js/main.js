@@ -12,16 +12,13 @@ async function BrandName() {
     const data = await response.json();
     const appName = data.name;
     const slogan = data.tagline;
-    brand.innerHTML = appName.replace(
-      /Trail/i,
-      '<span>Trail</span>'
-    );
+    brand.innerHTML = appName.replace(/Trail/i, "<span>Trail</span>");
     tagline.textContent = slogan;
     // brand.innerHTML = appName + "<br>" + slogan;
   } catch (err) {
     console.error("Failed to load brand name", err);
   }
-} 
+}
 BrandName();
 
 // Live Clock
@@ -116,45 +113,93 @@ function renderItinerary(container, tasks, limit) {
 function setupDialog(tasks) {
   // const dialog = document.getElementById("newDestination");
   const button = document.getElementById("button");
-  const heroForm = document.getElementById("heroForm");
-  const trekSelect = document.getElementById("heroTrek");
-  const note = document.getElementById("heroFormNote");
-  const closeBtn = document.getElementById("heroFormClose")
-  const featuredArticle = document.querySelector(".heroSection .featuredArticle");
+  const Form = document.getElementById("heroForm");
+  const trekDestination = document.getElementById("heroTrek");
+  const submitNote = document.getElementById("heroFormNote");
+  const closeBtn = document.getElementById("heroFormClose");
+  const featuredArticle = document.querySelector(
+    ".heroSection .featuredArticle",
+  );
 
-  if (!button || !heroForm) return;
+  if (!button || !Form) return;
 
-  if (trekSelect) {
-    trekSelect.innerHTML = "";
+  if (trekDestination) {
+    trekDestination.innerHTML = "";
     tasks.forEach((task) => {
       const option = document.createElement("option");
       option.value = task.id;
       option.textContent = task.title;
-      trekSelect.appendChild(option);
+      trekDestination.appendChild(option);
     });
   }
 
   function openForm() {
-    heroForm.hidden = false;
+    Form.hidden = false;
     if (featuredArticle) featuredArticle.hidden = true;
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function closeForm() {
-    heroForm.hidden = true;
+    Form.hidden = true;
     if (featuredArticle) featuredArticle.hidden = false;
-    if (note) note.textContent = "";
-
+    if (submitNote) submitNote.textContent = "";
   }
 
   button.addEventListener("click", openForm);
   if (closeBtn) closeBtn.addEventListener("click", closeForm);
 
-  heroForm.addEventListener("submit", (e) => {
+  Form.addEventListener("submit", async (e) => {
     e.preventDefault();
+
     const name = document.getElementById("heroName").value;
-    const trekTitle = trekSelect?.options[trekSelect.selectedIndex].textContent;
-    if (note) note.textContent = `Thank you, ${name}! Your trip to ${trekTitle} will be planned.`;
-    heroForm.reset();
+    const email = document.getElementById("heroEmail").value;
+    const address = document.getElementById("heroAddress").value;
+    const city = document.getElementById("heroCity").value;
+    const country = document.getElementById("heroCountry").value;
+    const contact = document.getElementById("heroContact").value;
+    const travellers = document.getElementById("heroTraveller").value;
+    const message = document.getElementById("heroMessage").value;
+    const startDate = document.getElementById("heroTrekStart").value;
+    const endDate = document.getElementById("heroTrekEnd").value;
+    // const trekDestination = document.getElementById("heroTrek");
+    const trekId = trekDestination?.value;
+    const trekTitle =
+      trekDestination?.options[trekDestination.selectedIndex].textContent;
+
+    if (submitNote)
+      submitNote.textContent = `Sending your booking request for ${trekTitle}...`;
+
+    try {
+      const response = await fetch("/api/bookings", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          // "x-admin-key": "himalayaAdmin"
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          address,
+          city,
+          country,
+          contact,
+          travellers,
+          message,
+          trekId,
+          startDate,
+          endDate,
+          source: "web",
+        }),
+      });
+      if (!response.ok) throw new Error("Failed to submit booking");
+
+      if (submitNote)
+        submitNote.textContent = `Thank you, ${name}! Your trip to ${trekTitle} has been submitted. We'll contact you soon.`;
+      Form.reset();
+    } catch (err) {
+      console.error("Failed to submit booking", err);
+      if (submitNote)
+        submitNote.textContent = "Something went wrong. Please try again.";
+    }
   });
 
   async function populateTrekSelect() {
@@ -223,27 +268,26 @@ function setupDialog(tasks) {
 
 // Trek detail page
 async function renderTrekDetail() {
-  const infoEl = document.getElementById("info");
-  if (!infoEl) return;
-
-  const param = new URLSearchParams(window.location.search);
-  const id = params.get("id");
+  const El = document.getElementById("info");
+  if (!El) return;
 
   if (!id) {
-    infoEl.innerHTML = "<h1>No trek selected</h1><p>Go back and choose a trek.</p>";
+    El.innerHTML =
+      "<h1>No trek selected</h1><p>Go back and choose a trek.</p>";
     return;
   }
 
   try {
     const response = await fetch(`/api/data/${id}`);
     if (!response.ok) {
-      infoEl.innerHTML = "<h1>Trek not found</h1><p>That trek route does not exist.</p>";
+      El.innerHTML =
+        "<h1>Trek not found</h1><p>That trek route does not exist.</p>";
       return;
     }
     const trek = await response.json();
 
-    infoEl.innerHTML = `
-    <div class="trekHero">
+    El.innerHTML = `
+      <div class="trekHero">
         <img src="${trek.image}" alt="${trek.title}">
       </div>
       <h1 id="title">${trek.title}</h1>
@@ -254,7 +298,8 @@ async function renderTrekDetail() {
       `;
   } catch (err) {
     console.error("Failed to load trek", err);
-    infoEl.innerHTML = "<h1>Something went wrong</h1><p>Could not load this trek.</p>";
+    El.innerHTML =
+      "<h1>Something went wrong</h1><p>Could not load this trek.</p>";
   }
 }
 
@@ -274,8 +319,10 @@ async function getData() {
     renderItinerary(itineraryList, data.destination, 4);
 
     // Archive page: full grid of every trek
-    const archiveStoryGrid = document.querySelector(".AllTravelStories .storyGrid");
-    renderStoryGrid(archiveStoryGrid, data.destination)
+    const archiveStoryGrid = document.querySelector(
+      ".AllTravelStories .storyGrid",
+    );
+    renderStoryGrid(archiveStoryGrid, data.destination);
   } catch (err) {
     console.error("Failed to load data", err);
   }
