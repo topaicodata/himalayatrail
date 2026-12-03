@@ -1,19 +1,24 @@
-const ADMIN_KEY_STORAGE = "himalayaAdminKey";
+let csrfToken = null;
+
 let treks = [];
 
-function getAdminKey() {
-    return sessionStorage.getItem(ADMIN_KEY_STORAGE);
-}
-
 async function adminFetch(path, options = {}) {
-    const res = await fetch(path, {
+    const method = (options.method || "GET").toUpperCase();
+    const headers = {
+        ...(options.headers || {}),
+    };
+
+    if (
+        csrfToken &&
+        !["GET", "HEAD", "OPTIONS"].includes(method)
+    ) {
+        headers["x-csrf-token"] = csrfToken;
+    }
+    return fetch(path, {
         ...options,
-        headers: {
-            ...(options.headers || {}),
-            "x-admin-key": getAdminKey() || "",
-        },
+        credentials: "same-origin",
+        headers,
     });
-    return res;
 }
 
 //--- Login gate ---
@@ -24,24 +29,11 @@ function setupLogin() {
     const loginError = document.getElementById("loginError");
     const logoutBtn = document.getElementById("logoutBtn");
 
-    // loginForm.addEventListener("submit", async function loadBookings() {
-    //     adminKey = document.getElementById("adminKeyInput").value;
+    // Remove any old admin key
+    sessionStorage.removeItem("himalayaAdminKey");
 
-    //     const res = await adminFetch("/api/bookings", {
-    //         headers: {
-    //             "x-admin-key": adminKey,
-    //         }
-    //     });
-    // })
-    // async function loadBookings() {
-    //     adminKey = document.getElementById("adminKeyInput").value;
-
-    //     const res = await adminFetch("/api/bookings", {
-    //         headers: {
-    //             "x-admin-key": adminKey,
-    //         }
-    //     });
-    // }
+    loginGate.hidden = false;
+    adminApp.hidden = true;
 
     function showApp() {
         loginGate.hidden = true;
@@ -49,27 +41,82 @@ function setupLogin() {
         initAdminApp();
     }
 
-    if (getAdminKey()) {
-        showApp();
-    }
+    // Check if administrator session exists
+    async function checkSession() {
+        try {
+            const res = await adminFetch("/api/admin/session");
 
+            if (res.ok) {
+                const data = await res.json();
+                csrfToken = data.csrfToken;
+
+                if (!csrfToken) {
+                    throw new error("CSRF token is was not received");
+                }
+                
+                showApp();
+            }
+        } catch (error) {
+            console.error("Session check failed:", error);
+        }
+    }
+    checkSession();
+
+    // Admin login:
     loginForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-        const key = document.getElementById("adminKeyInput").value;
-        sessionStorage.setItem(ADMIN_KEY_STORAGE, key);
-
-        const res = await adminFetch("/api/bookings");
-        if (res.status === 401) {
-            sessionStorage.removeItem(ADMIN_KEY_STORAGE);
-            loginError.textContent = "that key doesn't match. Try again";
+        const key = document.getElementById("adminKeyInput").value.trim();
+        if (!key) {
+            loginError.textContent = "Please enter your admin key";
             return;
         }
-        loginError.textContent = "";
-        showApp();
+
+        try {
+            const res = await adminFetch("/api/admin/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ key }),
+            });
+
+            const data = await res.json();
+
+            if (!res.ok) {
+                loginError.textContent = data.error || "Unable to verify login";
+                
+                return;
+            }
+            csrfToken = data.csrfToken;
+            if (!csrfToken) {
+                loginError.textContent = "Security token was not received";
+                return;
+            }
+
+            document.getElementById("adminKeyInput").value = "";
+            loginError.textContent = "";
+
+            showApp();
+        } catch (error) {
+            console.error("Admin login error:", error);
+            loginError.textContent = "Unable to connect to the server.";
+        }
     });
-    logoutBtn.addEventListener("click", () => {
-        sessionStorage.removeItem(ADMIN_KEY_STORAGE);
-        location.reload();
+
+    // Admin logout
+    logoutBtn.addEventListener("click", async () => {
+        try {
+            const res = await adminFetch("/api/admin/logout", {
+                method: "POST",
+            });
+            if (!res.ok) {
+                throw new Error("Logout failed");
+            }
+            location.reload();
+        } catch (error) {
+            console.error("Logout error:", error);
+            alert("Unable to logout. Please try again.");
+        }
     });
 }
 
@@ -213,7 +260,6 @@ function setupPOSForm() {
                 method: "POST",
                 headers: { 
                     "Content-Type": "application/json",
-                    // "x-admin-key": "himalayaAdmin"
                 },
                 body: JSON.stringify({
                     trekId: posTrek.value,
@@ -295,19 +341,19 @@ function buildBookingRow(booking) {
     if (booking.status !== "confirmed") {
         const confirmBtn = document.createElement("button");
         confirmBtn.textContent = "Confirm";
-        confirmBtn.addEventListener("click", async () => updateStatus(booking.id, "confirmed"));
+        confirmBtn.addEventListener("click", async () => updateStatus(booking._id, "confirmed"));
         actions.appendChild(confirmBtn);
     }
     if (booking.status !== "cancelled") {
         const cancelBtn = document.createElement("button");
         cancelBtn.textContent = "Cancel";
-        cancelBtn.addEventListener("click", async () => updateStatus(booking.id, "cancelled"));
+        cancelBtn.addEventListener("click", async () => updateStatus(booking._id, "cancelled"));
         actions.appendChild(cancelBtn);
     }
     const deleteBtn = document.createElement("button");
     deleteBtn.textContent = "Delete";
     deleteBtn.classList.add("dangerBtn");
-    deleteBtn.addEventListener("click", () => deleteBooking(booking.id));
+    deleteBtn.addEventListener("click", () => deleteBooking(booking._id));
     actions.appendChild(deleteBtn);
 
     return tr;
@@ -335,7 +381,7 @@ async function loadBookings() {
         console.error(err);
         tbody.innerHTML = `<tr><td colspan="8">Could not load requests.</td></tr>`;
     }
-}
+};
 
 async function loadStats() {
     const res = await adminFetch("/api/bookings");

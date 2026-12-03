@@ -9,9 +9,26 @@ import { fileURLToPath } from "url";
 import { appName, slogan } from "./app/myModule.js";
 import { DBconnect } from "./app/db.js";
 import Trek from "./models/trek.js";
+import Booking from "./models/bookings.js";
+
+import session from "express-session";
+import MongoStore from "connect-mongo";
+import { rateLimit } from "express-rate-limit";
+import { randomBytes, timingSafeEqual } from "node:crypto";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+const ADMIN_KEY = process.env.ADMIN_KEY?.trim();
+if (!ADMIN_KEY) {
+  throw new Error("ADMIN_KEY is not set");
+}
+
+const SESSION_SECRET = process.env.SESSION_SECRET?.trim();
+if (!SESSION_SECRET) {
+  throw new Error("SESSION_SECRET is not configured");
+}
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -21,6 +38,28 @@ const __dirname = path.dirname(__filename);
 
 app.use(cors());
 app.use(express.json());
+
+app.use(
+  session({
+    name: "himalayatrail.sid",
+    secret: SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+
+    store: MongoStore.create({
+      mongoUrl: process.env.MONGO_URI,
+      collectionName: "session",
+      ttl: 8 * 60 * 60,
+    }),
+
+    cookie: {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 8 * 60 * 60 * 1000,
+    },
+  })
+);
 
 // Serve static files(website) from the frontend directory
 app.use(express.static(path.join(__dirname, "frontend")));
@@ -59,7 +98,7 @@ app.get("/api/data/:productID", async (req, res) => {
   try {
     const { productID } = req.params;
     const trek = await Trek.findOne({ 
-      legacyId: Number(productID) 
+      legacyId: selectTrekId 
     });
     if (!trek) return res.status(404).send("Trek route does not exist");
     res.json({
@@ -79,25 +118,169 @@ app.get("/api/data/:productID", async (req, res) => {
 });
 
 
-
 //--- Admin / POS: bookings ---
 
-const ADMIN_KEY = process.env.ADMIN_KEY || "himalayaAdmin"; //Change this for real use
-
-if (!ADMIN_KEY) {
-  throw new Error("ADMIN_KEY is not set");
+// check if the browser has an authenticated administrator session
+function requireAdminSession(req, res, next) {
+  if (req.session?.isAdmin !== true) {
+    return res.status(401).json({
+      error: "Administrator authentication required"
+    });
+  }
+  next();
 }
 
-// Store booking records
-let bookings = [];
-let nextBookingId = 1;
+function requireCsrfToken(req, res, next) {
+  const expectedToken = req.session?.csrfToken;
+  const receivedToken = req.get("x-csrf-token");
 
-function requireAdmin(req, res, next) {
-    
-  if (req.get("x-admin-key") !== ADMIN_KEY) {
-    return res.status(401).json({ error: "Missing Admin key" });
+  if (
+    typeof expectedToken !== "string" || typeof receivedToken !== "string"
+  ) {
+    return res.status(403).json({
+      error: "CSRF token missing"
+    });
+  }
+  const expected = Buffer.from(expectedToken, "utf8");
+  const received = Buffer.from(receivedToken, "utf8");
+
+  if (
+    expected.length !== received.length ||
+    !timingSafeEqual(expected, received)
+  ) {
+    return res.status(403).json({
+      error: "Invalid CSRF token"
+    });
+  }
+  next();
+}
+
+const adminLoginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: false,
+
+  message: {
+    error: "Too many login attempts. Please try again in 15 minutes.",
+  },
+});
+
+// Admin: Login
+app.post("/api/admin/login", adminLoginLimiter, (req, res) => {
+  const key = typeof req.body?.key === "string"
+  ? req.body.key.trim()
+  : "";
+
+  if (!key || key !== ADMIN_KEY) {
+    return res.status(401).json({
+      error: "Incorrect admin key"
+    });
   }
 
+  // Generates the new session ID after successful login
+  req.session.regenerate((error) => {
+    if (error) {
+      console.error("Session regeneration failed:", error.message);
+
+      return res.status(500).json({
+        error: "Unable to create admin session"
+      });
+    }
+    req.session.isAdmin = true;
+    req.session.csrfToken = randomBytes(32).toString("hex");
+
+    // Save session before responding
+    req.session.save((error) => {
+      if (error) {
+        console.error("Session save failed:", error.message);
+
+        return res.status(500).json({
+          error: "Unable to save admin session"
+        });
+      }
+      res.json({
+        message: "Login successful",
+        csrfToken: req.session.csrfToken
+      });
+    });
+  });
+});
+
+// ADMIN: Check current session
+app.get("/api/admin/session", requireAdminSession, (req, res) => {
+  if (!req.session.csrfToken) {
+    req.session.csrfToken = randomBytes(32).toString("hex");
+  }
+  req.session.save((error) => {
+    if (error) {
+      console.error("CSRF session save failed:", error.message);
+      return res.status(500).json({
+        error: "Unable to retrieve security token",
+      });
+    }
+    res.json({
+      authenticate: true,
+      csrfToken: req.session.csrfToken
+    });
+  });
+});
+      
+// function requireAdminSession(req, res, next) {
+//   console.log("Admin session check:", {
+//     sessionExists: Boolean(req.session),
+//     isAdmin: req.session?.isAdmin,
+//     sessionIdExists: Boolean(req.sessionID),
+//   });
+//   if (req.session?.isAdmin !== true) {
+//     return res.status(401).json({
+//       error: "Administrator authentication requirred",
+//     });
+//   }
+//   next();
+// }
+
+
+// Admin: Logout
+app.post("/api/admin/logout", requireAdminSession, requireCsrfToken, (req, res) => {
+  req.session.destroy((error) => {
+    if (error) {
+      console.error("Session destruction failed", error.message);
+
+      return res.status(500).json({
+        error: "Unable to logout"
+      });
+    }
+    res.clearCookie("himalayatrail.sid", {
+      path: "/",
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax"
+    });
+    res.status(204).end();
+  });
+});
+
+function validateBookingId(req, res, next) {
+  const id = req.params.id;
+  if (!/^[a-f\d]{24}$/i.test(id)) {
+    return res.status(400).json({
+      error: "Invalid booking ID",
+    });
+  }
+  next();
+}
+
+function requireAdminForPOS(req, res, next) {
+  if (req.body.source === "pos") {
+    return requireAdminSession(req, res, next);
+  }
+  next()
+}
+
+function requireCsrfForPOS(req, res, next) {
+  if (req.body?.source === "pos") {
+    return requireCsrfToken(req, res, next);
+  }
   next();
 }
 
@@ -140,6 +323,13 @@ function calculateBooking({
     outdoorCamping: ["yes", "no"],
     motorcycleTour: ["yes", "no"],
   };
+
+  // reject unsupported option
+  for (const key of Object.keys(selectedOptions)) {
+    if (!Object.prototype.hasOwnProperty.call(validOptions, key)) {
+      throw new Error(`Unknown booking option ${key}`);
+    }
+  }
 
   for (const [key, allowedValues] of Object.entries(validOptions)) {
     if (!allowedValues.includes(packageOptions[key])) {
@@ -236,7 +426,7 @@ function calculateBooking({
 
 
 // Submit a booking
-app.post("/api/bookings", async (req, res) => {
+app.post("/api/bookings", requireAdminForPOS, requireCsrfForPOS, async (req, res) => {
   try {
     const {
       name, 
@@ -253,11 +443,66 @@ app.post("/api/bookings", async (req, res) => {
       source,
       options,
     } = req.body;
+
+    const bookingSource = source ?? "Web";
+    if (!["web", "pos"].includes(bookingSource)) {
+      return res.status(400).json({
+        error: "Invalid booking source"
+      });
+    }
+
+    // Validate traveller count
+    const guestCount = Number(travellers);
+    if (!Number.isInteger(guestCount) || guestCount < 1) {
+      return res.status(400).json({
+        error: "Travellers must be positive whole number",
+      });
+    }
+
+    // Clean customer information
+    const customerName = typeof name === "string" ? name.trim() : "";
+    const customerEmail = typeof email === "string" ? email.trim() : "";
+    const customerContact = typeof contact === "string" ? contact.trim() : "";
+
+    // Website booking must include name and contact
+    if (bookingSource === "web" &&  !customerName) {
+      return res.status(400).json({
+        error: "Customer name is required"
+      });
+    }
+
+    // Validate email if provided
+    if (
+      customerEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail) 
+    ) {
+      return res.status(400).json({
+        error: "please provide the valid email",
+      });
+    }
+
+    // Validate contact if provided
+    if (customerContact) {
+      const digits = customerContact.replace(/\D/g, "");
+      if (digits.length < 7 || digits.length > 15) {
+        return res.status(400).json({
+          error: "Please provide the valid contact"
+        });
+      }
+    }
+
     console.log("Booking", req.body);
     console.log("Travellers reveived",travellers);
-
+    
+    // Valid TrekId
+    const selectTrekId = Number(trekId);
+    if (!Number.isInteger(selectTrekId) || selectTrekId < 1) {
+      return res.status(400).json({
+        error: "Invalid trek ID",
+      });
+    }
+    
     // Find the selected trek in MondoDB
-    const trek = await Trek.findOne({ legacyId: Number(trekId) });
+    const trek = await Trek.findOne({ legacyId: selectTrekId });
     if (!trek) {
       return res.status(400).json({ error: "Invalid trekId selected" });
     }
@@ -272,15 +517,14 @@ app.post("/api/bookings", async (req, res) => {
 
     // const guestCount = Math.max(1, Number(travellers) || 1);
     const newBooking = {
-      id: nextBookingId++,
-      source: source === "pos" ? "POS" : "Web",
-      name: name || "Walk-in customer",
-      email: email || "",
+      source: bookingSource === "pos" ? "POS" : "Web",
+      name: customerName || "Walk-in customer",
+      email: customerEmail || "",
       address: address || "",
       city: city || "",
       country: country || "",
-      contact: contact || "",
-      travellers: Number(travellers),
+      contact: customerContact || "",
+      travellers: guestCount,
       message: message || "",
       trekId: trek.legacyId,
       trekTitle: trek.title,
@@ -302,10 +546,20 @@ app.post("/api/bookings", async (req, res) => {
       pricePerPerson: pricing.pricePerPerson,
       total: pricing.total,
 
-      status: source === "pos" ? "confirmed" : "pending",
+      status: bookingSource === "pos" ? "confirmed" : "pending",
       createdAt: new Date().toISOString(),
     };
-    bookings.push(newBooking);
+
+
+
+    if (Boolean(startDate) !== Boolean(endDate)) {
+      return res.status(400).json({
+        error: "Both start and end date required",
+      });
+    }
+
+    // Save booking in MongoDB
+    const saveBooking = await Booking.create(newBooking);
 
     const {
       minPrice,
@@ -321,32 +575,49 @@ app.post("/api/bookings", async (req, res) => {
 });
 
 //Admin: View all bookings (web requests + POS sales)
-app.get("/api/bookings", requireAdmin, (req, res) => {
-  res.json({ bookings });
+app.get("/api/bookings", requireAdminSession, async (req, res) => {
+  try {
+    const bookings = await Booking.find().sort({ createdAt: -1});
+    res.json({ bookings });
+  } catch (error) {
+    console.error("Error fetching booking:", error.message);
+    res.status(500).json({ error: "Failed to fetch booking"});
+  }
 });
 
 //Admin: confirm / cancel a request
-app.patch("/api/bookings/:id/status", requireAdmin, (req, res) => {
-  const id = Number(req.params.id);
-  const { status } = req.body;
-  if (!["pending", "confirmed", "cancelled"].includes(status)) {
-    return res.status(400).json({ error: "Invalid status value" });
-  }
-  const booking = bookings.find((b) => b.id === id);
-  if (!booking) return res.status(404).json({ error: "Booking not found" });
-  booking.status = status;
-  res.json(booking);
+app.patch("/api/bookings/:id/status", requireAdminSession, requireCsrfToken, validateBookingId, async (req, res) => {
+  try {
+    const { status } = req.body;
+    if (!["pending", "confirmed", "cancelled"].includes(status)) {
+      return res.status(400).json({ error: "Invalid status value" });
+    }
+
+      const booking = await Booking.findById(req.params.id);
+      if (!booking) return res.status(404).json({ error: "Booking not found" });
+
+      booking.status = status; //Update booking status
+      await booking.save(); //Save changes to MongoDB
+      res.json(booking);
+  } catch (error) {
+    console.error("Error updating booking:", error.message);
+    res.status(500).json({error: "Failed to update booking"});
+    }
 });
 
 //Admin: delete a booking entirely: (requireAdmin) Protect admin route
-app.delete("/api/bookings/:id", requireAdmin, (req, res) => {
-  const id = Number(req.params.id);
-  const before = bookings.length;
-  bookings = bookings.filter((b) => b.id !== id);
-  if (bookings.length === before) {
-    return res.status(404).json({ error: "Booking not found" });
+app.delete("/api/bookings/:id", requireAdminSession, requireCsrfToken, validateBookingId, async (req, res) => {
+  try {
+    const booking = await Booking.findByIdAndDelete(req.params.id);
+    if (!booking) {
+      return res.status(404).json({ error: "Booking not found" });
+    }
+    
+    res.status(204).end();
+  } catch (error) {
+    console.error("Error deleting booking:", error.message);
+    res.status(500).json({ error: "Failed to delete booking"});
   }
-  res.status(204).end();
 });
 
 app.use((req, res) => {
